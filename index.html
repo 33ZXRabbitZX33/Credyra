@@ -835,7 +835,7 @@ function seed(){
       {id:'a18', type:'credit', paylater:true, name:'TikTok PayLater', limit:10000000, used:0, due:''},
       {id:'a6', type:'loan', name:'SEasy #1 (20tr, 05/06)', totalTerms:6, paidTerms:6, rate:3993010, lastRate:4009020, due:'2026-10-05',
         facilityName:'SEasy', facilityLimit:50000000, facilityAvailable:44254},
-      {id:'a7', type:'loan', name:'SEasy #2 (1tr, 10/06)', totalTerms:6, paidTerms:3, rate:199651, due:'2026-10-10',
+      {id:'a7', type:'loan', name:'SEasy #2 (1tr, 10/06)', totalTerms:6, paidTerms:6, rate:199651, lastRate:200448, due:'2026-10-10',
         facilityName:'SEasy', facilityLimit:50000000, facilityAvailable:44254},
       {id:'a8', type:'loan', name:'SEasy #3 (24tr, 26/06)', totalTerms:9, paidTerms:2, rate:3439494, due:'2026-09-26',
         facilityName:'SEasy', facilityLimit:50000000, facilityAvailable:44254},
@@ -932,6 +932,17 @@ function applyMigrations(){
     // SEasy #1's final term (6/6) was 4.009.020đ, not the usual 3.993.010đ
     [...state.accounts, ...(state.loanLog || [])].filter(a => a.id === 'a6').forEach(a => { a.lastRate = 4009020; });
     state.migrations.push('seasy1-last-rate');
+    changed = true;
+  }
+  if(!state.migrations.includes('seasy2-paid-off')){
+    // SEasy #2 settled (6/6 kỳ, 199.651đ x5 + final 200.448đ, last due 10/12/2026):
+    // keep it in the loan log as paid off and drop it from active loans.
+    syncLoanLog();
+    state.loanLog.filter(l => l.id === 'a7').forEach(l => {
+      l.lastRate = 200448; l.paidTerms = l.totalTerms; l.removed = true;
+    });
+    state.accounts = state.accounts.filter(a => a.id !== 'a7');
+    state.migrations.push('seasy2-paid-off');
     changed = true;
   }
   if(!state.migrations.includes('add-tiktok-paylater')){
