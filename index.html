@@ -385,6 +385,92 @@ button{font-family:var(--font-body);cursor:pointer}
 
   .fab{width:52px;height:52px;bottom:calc(18px + env(safe-area-inset-bottom));right:16px}
 }
+
+/* ---------- Dòng tiền tab (cf-*) ---------- */
+#tabCashflow{--c-new:#e24d8b}
+.cf-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.cf-inp{background:var(--panel);padding:14px 16px}
+.cf-lbl{display:block;font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:1.2px;font-family:var(--font-mono);margin-bottom:7px}
+.cf-in{width:100%;background:var(--bg);border:1px solid var(--line-strong);border-radius:4px;color:var(--text);font-family:var(--font-mono);font-size:16px;padding:8px 10px;outline:none;color-scheme:dark}
+.cf-in:focus{border-color:var(--mint)}
+.cf-hint{font-size:11px;color:var(--text-faint);margin-top:6px}
+.cf-hint a{color:var(--mint);cursor:pointer;text-decoration:underline}
+.cf-chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-dim);cursor:pointer}
+.cf-chk input{accent-color:var(--mint);width:16px;height:16px}
+.cf-steps{background:var(--panel);border:1px solid var(--line);border-top:none;padding:12px 16px 14px}
+.cf-steps-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px}
+.cf-subh{font-family:var(--font-mono);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-faint);margin-bottom:8px}
+.cf-step{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.cf-step span{font-size:12px;color:var(--text-dim)}
+.cf-step .cf-in{width:auto;font-size:14px;padding:6px 9px}
+.cf-step .cf-in[type=text]{width:150px}
+.cf-del{background:none;border:none;color:var(--text-faint);cursor:pointer;font-size:15px;padding:0 6px}
+.cf-del:hover{color:var(--red)}
+.cf-note{font-size:11px;color:var(--text-faint);margin-top:8px;line-height:1.6}
+
+.cf-nl{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c-new);border-radius:4px;padding:14px 16px}
+.cf-nl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cf-nl-head h3{font-family:var(--font-display);font-size:15px;font-weight:600;letter-spacing:1px}
+.cf-switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;color:var(--text-dim)}
+.cf-switch input{display:none}
+.cf-knob{width:38px;height:20px;border-radius:10px;background:var(--bg);border:1px solid var(--line-strong);position:relative;transition:.15s}
+.cf-knob::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--text-dim);transition:.15s}
+.cf-switch input:checked + .cf-knob{border-color:var(--c-new);background:color-mix(in srgb,var(--c-new) 25%,var(--bg))}
+.cf-switch input:checked + .cf-knob::after{left:20px;background:var(--c-new)}
+.cf-nl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.cf-nl-grid .cf-in{font-size:14px}
+.cf-nl-grid .cf-in:focus{border-color:var(--c-new)}
+.cf-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cf-settle{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-left:3px solid var(--lc);border-radius:4px;margin-bottom:6px;cursor:pointer;font-size:13px}
+.cf-settle:hover{background:var(--panel-2)}
+.cf-settle input{accent-color:var(--c-new);width:16px;height:16px;flex-shrink:0}
+.cf-settle .nm{flex:1;min-width:0}
+.cf-settle .apr{font-family:var(--font-mono);font-size:11px;color:var(--text-dim)}
+.cf-settle .apr.hi{color:var(--red)}
+.cf-settle .po{font-family:var(--font-mono);font-size:12px;min-width:104px;text-align:right}
+.cf-cmp{width:100%;border-collapse:collapse;font-size:12px}
+.cf-cmp td,.cf-cmp th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--font-mono)}
+.cf-cmp th{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--text-dim);font-weight:500}
+.cf-cmp td:first-child{text-align:left;font-family:var(--font-body);color:var(--text-dim)}
+.cf-cmp .better{color:var(--mint)} .cf-cmp .worse{color:var(--red)}
+.cf-badge{font-family:var(--font-mono);font-size:10px;color:var(--c-new);border:1px solid var(--c-new);border-radius:4px;padding:2px 7px;letter-spacing:1px}
+
+#cfStats .stat{cursor:default}
+#cfStats .sub{font-size:11px;color:var(--text-dim);margin-top:4px;font-family:var(--font-mono)}
+#cfStats .stat.warn .val{color:var(--amber)}
+#cfStats .stat.pos .val{color:var(--mint)}
+.cf-card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px 14px 8px;margin-bottom:12px}
+.cf-card h3{font-family:var(--font-display);font-size:14px;font-weight:600;letter-spacing:1px;margin-bottom:4px}
+.cf-desc{font-size:12px;color:var(--text-dim);margin-bottom:8px}
+.cf-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--text-dim);margin-bottom:6px}
+.cf-legend span{display:inline-flex;align-items:center;gap:6px}
+.cf-sw{width:10px;height:10px;border-radius:2px;display:inline-block;flex-shrink:0}
+.cf-swl{width:16px;height:0;border-top:2px dashed var(--text);display:inline-block}
+.cf-chart svg{display:block;width:100%}
+.cf-chart text{font-family:var(--font-mono);font-size:10px;fill:var(--text-faint)}
+.cf-tip{position:fixed;pointer-events:none;background:#0b1018f2;border:1px solid var(--line-strong);border-radius:4px;padding:10px 12px;font-size:12px;min-width:210px;z-index:50;display:none;box-shadow:0 8px 24px #0008}
+.cf-tip .t{font-family:var(--font-display);font-weight:600;margin-bottom:6px}
+.cf-tip .r{display:flex;justify-content:space-between;gap:16px;padding:1px 0;color:var(--text-dim)}
+.cf-tip .r b{font-family:var(--font-mono);color:var(--text);font-weight:500}
+.cf-tip .r.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
+.cf-tip .neg{color:var(--red)!important} .cf-tip .pos{color:var(--mint)!important}
+
+.cf-tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+.cf-tbl{border-collapse:collapse;width:100%;font-size:12px}
+.cf-tbl th,.cf-tbl td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+.cf-tbl th{font-family:var(--font-mono);font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--text-dim);font-weight:500;background:var(--panel-2)}
+.cf-tbl th:first-child,.cf-tbl td:first-child{text-align:left;position:sticky;left:0;background:var(--panel-2);z-index:1}
+.cf-tbl td{font-family:var(--font-mono);background:var(--panel)}
+.cf-tbl th.lc{border-top:3px solid var(--lc);background:color-mix(in srgb,var(--lc) 16%,var(--panel-2))}
+.cf-tbl td.lc{background:color-mix(in srgb,var(--lc) 7%,var(--panel))}
+.cf-tbl td.lc.has{background:color-mix(in srgb,var(--lc) 15%,var(--panel))}
+.cf-tbl td.lc:not(.has){color:var(--text-faint)}
+.cf-tbl td.tot{font-weight:600}
+.cf-tbl td.neg{color:var(--red)} .cf-tbl td.pos{color:var(--mint)}
+.cf-tbl td.ev{color:var(--c-new)}
+.cf-tbl tr.overdue td:first-child::after{content:' · quá hạn';color:var(--red);font-size:10px}
+.cf-tbl tr.runout td{box-shadow:inset 0 1px 0 var(--red)}
+@media (max-width:720px){ .cf-cols{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -429,6 +515,7 @@ button{font-family:var(--font-body);cursor:pointer}
     <button class="navtab" data-tab="yt" onclick="switchTab('yt')">YouTube VN</button>
     <button class="navtab" data-tab="yu" onclick="switchTab('yu')">YouTube US</button>
     <button class="navtab" data-tab="ds" onclick="switchTab('ds')">Dropship</button>
+    <button class="navtab" data-tab="cashflow" onclick="switchTab('cashflow')">Dòng tiền</button>
   </div>
 
   <div id="tabDashboard" class="tabpage">
@@ -673,6 +760,72 @@ button{font-family:var(--font-body);cursor:pointer}
     </div>
 
     <div class="frame" id="dsList" style="margin-top:14px"></div>
+  </div>
+
+  <div id="tabCashflow" class="tabpage" style="display:none">
+    <div class="section-label"><span class="idx">01</span><h2>Thông số dòng tiền</h2><div class="rule"></div></div>
+    <div class="cf-inputs">
+      <div class="cf-inp"><span class="cf-lbl">Thu nhập / tháng</span><input class="cf-in" type="text" inputmode="numeric" id="cfIncome"><div class="cf-hint">Dùng cho đến mốc thay đổi đầu tiên bên dưới</div></div>
+      <div class="cf-inp"><span class="cf-lbl">Tiền đang có</span><input class="cf-in" type="text" inputmode="numeric" id="cfCash"><div class="cf-hint" id="cfCashHint"></div></div>
+      <div class="cf-inp"><span class="cf-lbl">Chi tiêu sinh hoạt / tháng</span><input class="cf-in" type="text" inputmode="numeric" id="cfExpense"><div class="cf-hint">Ăn uống, nhà, đi lại… (không tính trả nợ)</div></div>
+      <div class="cf-inp"><span class="cf-lbl">Tháng này</span>
+        <label class="cf-chk"><input type="checkbox" id="cfPaidThisMonth"> Đã nhận lương tháng này rồi</label>
+        <div class="cf-hint">Tích nếu lương tháng này đã nằm trong “tiền đang có”</div></div>
+    </div>
+    <div class="cf-steps">
+      <div class="cf-steps-head"><span class="cf-subh" style="margin:0">Thu nhập thay đổi theo thời gian</span>
+        <button class="btn small ghost" onclick="cfAddStep()">+ Thêm mốc</button></div>
+      <div id="cfStepList"></div>
+      <div class="cf-note">Từ tháng của mỗi mốc trở đi, thu nhập đổi thành số đó (cho đến mốc tiếp theo).</div>
+    </div>
+
+    <div class="section-label"><span class="idx">02</span><h2>Giả lập vay thêm</h2><div class="rule"></div></div>
+    <div class="cf-nl">
+      <div class="cf-nl-head">
+        <h3>Khoản vay mới</h3>
+        <label class="cf-switch"><input type="checkbox" id="cfNlOn"><span class="cf-knob"></span><span>Tính khoản này vào kế hoạch</span></label>
+      </div>
+      <div class="cf-nl-grid">
+        <div><span class="cf-lbl">Số tiền vay</span><input class="cf-in" type="text" inputmode="numeric" id="cfNlAmount"></div>
+        <div><span class="cf-lbl">Số tháng</span><input class="cf-in" type="text" inputmode="numeric" id="cfNlMonths"></div>
+        <div><span class="cf-lbl">Lãi suất %/năm</span><input class="cf-in" type="text" inputmode="decimal" id="cfNlApr"></div>
+        <div><span class="cf-lbl">Trả mỗi tháng</span><input class="cf-in" type="text" inputmode="numeric" id="cfNlPay"></div>
+        <div><span class="cf-lbl">Ngày trả kỳ đầu</span><input class="cf-in" type="date" id="cfNlFirst"></div>
+        <div><span class="cf-lbl">Dùng vào việc khác</span><input class="cf-in" type="text" inputmode="numeric" id="cfNlInvest"></div>
+      </div>
+      <div class="cf-cols">
+        <div>
+          <div class="cf-subh">Dùng tiền vay để tất toán sớm (ước tính, chưa gồm phí)</div>
+          <div id="cfSettleList"></div>
+          <div class="cf-note" id="cfSettleNote"></div>
+        </div>
+        <div>
+          <div class="cf-subh">So sánh</div>
+          <table class="cf-cmp" id="cfCmp"></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label"><span class="idx">03</span><h2>Tổng quan dòng tiền</h2><span id="cfBadge"></span><div class="rule"></div></div>
+    <div class="stats" id="cfStats"></div>
+
+    <div class="section-label"><span class="idx">04</span><h2>Biểu đồ</h2><div class="rule"></div></div>
+    <div class="cf-card">
+      <h3>Số dư dự kiến cuối mỗi tháng</h3>
+      <div class="cf-desc" id="cfBalDesc"></div>
+      <div class="cf-legend"><span><i class="cf-sw" style="background:var(--mint)"></i>Số dư còn dương</span><span><i class="cf-sw" style="background:var(--red)"></i>Âm tiền (hết tiền)</span><span id="cfBaseLeg" style="display:none"><i class="cf-swl" style="border-color:#8091a8"></i>Nếu không vay thêm</span></div>
+      <div class="cf-chart" id="cfBalChart"></div>
+    </div>
+    <div class="cf-card">
+      <h3>Tiền trả nợ mỗi tháng so với tiền dư ra</h3>
+      <div class="cf-desc">Cột = tổng phải trả, chia màu theo loại khoản vay. Nét đứt = thu nhập − chi tiêu. Cột vượt nét đứt là tháng bị hụt tiền.</div>
+      <div class="cf-legend" id="cfPayLegend"></div>
+      <div class="cf-chart" id="cfPayChart"></div>
+    </div>
+
+    <div class="section-label"><span class="idx">05</span><h2>Lịch trả nợ hàng tháng</h2><div class="rule"></div></div>
+    <div class="cf-tbl-wrap"><table class="cf-tbl" id="cfTbl"></table></div>
+    <div class="cf-note">Lấy từ các khoản vay ở tab Tổng quan (số kỳ đã trả, kỳ tới). Tính theo tháng: đầu tháng cộng thu nhập, trong tháng trừ chi tiêu và các kỳ đến hạn. Kỳ quá hạn được dồn vào tháng hiện tại. Chưa tính nợ thẻ tín dụng / ví trả sau.</div>
   </div>
 </div>
 
@@ -1075,6 +1228,394 @@ function nearestDue(acc){
   return acc.due;
 }
 
+
+/* ---------- Dòng tiền tab: cash-flow projection + new-loan what-if ----------
+   Reads live loans from state.accounts; its own inputs live in state.cashflow. */
+(function(){
+  const CF_COLORS = ['#338ced','#e76624','#00a888','#d28e05','#9887ef','#eb6263','#0aac23']; // validated order (magenta reserved for the new loan)
+  const NEW_COLOR = '#e24d8b';
+  const pad = n => String(n).padStart(2,'0');
+  const iso = dt => `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}`;
+  const money = v => Math.round(v).toLocaleString('vi-VN') + '₫';
+  const short = v => { const a = Math.abs(v), s = v<0?'-':'';
+    if(a >= 1e9) return s + (a/1e9).toLocaleString('vi-VN',{maximumFractionDigits:1}) + ' tỷ';
+    if(a >= 1e6) return s + (a/1e6).toLocaleString('vi-VN',{maximumFractionDigits:1}) + 'tr';
+    if(a >= 1e3) return s + Math.round(a/1e3) + 'k';
+    return s + Math.round(a); };
+  const mKey = s => s.slice(0,7);
+  const mLabel = k => { const [y,m] = k.split('-'); return `T${m}/${y.slice(2)}`; };
+  const mLong = k => { if(!k) return '—'; const [y,m] = k.split('-'); return `Tháng ${Number(m)}/${y}`; };
+  const addM = (k, n) => { const [y,m] = k.split('-').map(Number); const d = new Date(y, m-1+n, 1); return `${d.getFullYear()}-${pad(d.getMonth()+1)}`; };
+  const addMonthsDate = (dateStr, n) => { const [y,m,d] = dateStr.split('-').map(Number);
+    const last = new Date(y, m-1+n+1, 0).getDate(); return iso(new Date(y, m-1+n, Math.min(d, last))); };
+  const parseNum = s => Number(String(s).replace(/[^\d]/g,'')) || 0;
+  const parseDec = s => Number(String(s).replace(',', '.').replace(/[^\d.]/g,'')) || 0;
+  const annuity = (P, n, apr) => { const r = apr/1200; return r ? P*r/(1-Math.pow(1+r,-n)) : P/n; };
+  const shortName = a => (a.name || '').replace(/\s*\(.*\)\s*$/, '').trim() || a.name;
+  const groupOf = a => a.facilityName || shortName(a).replace(/\s*#\d+$/, '').trim();
+  const nextMonthDate = () => addMonthsDate(todayISO(), 1);
+
+  let saveTimer = null;
+  const cfSave = () => { clearTimeout(saveTimer); saveTimer = setTimeout(save, 800); };
+
+  function cfState(){
+    if(!state.cashflow) state.cashflow = {
+      income:0, cash:null, expense:0, paidThisMonth:false,
+      incomeSteps:[{from:'2027-01', amount:10000000}, {from:'2027-07', amount:50000000}, {from:'2028-01', amount:100000000}],
+    };
+    const c = state.cashflow;
+    if(!Array.isArray(c.incomeSteps)) c.incomeSteps = [];
+    c.nl = Object.assign({on:false, amount:400000000, months:60, apr:22.5, pay:11161578, firstDue:nextMonthDate(), invest:0, settle:{}}, c.nl || {});
+    if(!c.nl.settle) c.nl.settle = {};
+    return c;
+  }
+  const walletTotal = () => state.accounts.filter(a=>a.type==='wallet').reduce((s,a)=>s+(a.balance||0),0);
+  const cashNow = c => c.cash == null ? walletTotal() : c.cash;
+  function incomeAt(c, k){
+    let v = c.income, best = '';
+    c.incomeSteps.forEach(s => { if(s.from && s.from <= k && s.from >= best){ best = s.from; v = s.amount; } });
+    return v;
+  }
+
+  /* active loans, coloured per lender group in a stable order */
+  function liveLoans(){
+    const loans = state.accounts.filter(a => a.type==='loan' && a.totalTerms > a.paidTerms && a.due);
+    const groups = [];
+    loans.forEach(a => { const g = groupOf(a); if(!groups.includes(g)) groups.push(g); });
+    return loans.map(a => {
+      const principal = loanPrincipal(a);
+      const r = principal > 0 ? loanAnnualRate(principal, a) / 12 : 0;
+      return {id:a.id, name:shortName(a), group:groupOf(a), color:CF_COLORS[groups.indexOf(groupOf(a)) % CF_COLORS.length],
+        acc:a, paid:a.paidTerms, totalTerms:a.totalTerms, mr:r,
+        termAmt:k => loanTermAmount(a, k), dueOf:k => addMonthsDate(a.due, k - a.paidTerms)};
+    });
+  }
+  // estimated payoff today = remaining installments discounted at the loan's own effective rate
+  function payoff(l){
+    let s = 0; for(let k = l.paid, j = 1; k < l.totalTerms; k++, j++) s += l.termAmt(k) / Math.pow(1 + l.mr, j);
+    return Math.round(s);
+  }
+  function newLoan(c){
+    const n = Math.max(1, c.nl.months), first = c.nl.firstDue || nextMonthDate();
+    return {id:'new', name:'Vay mới', group:'Vay mới', color:NEW_COLOR, isNew:true, paid:0, totalTerms:n,
+      mr:c.nl.apr/1200, termAmt:() => c.nl.pay, dueOf:k => addMonthsDate(first, k)};
+  }
+  function scenarioLoans(c, withNew){
+    const list = liveLoans().map(l => ({...l, settled: withNew && !!c.nl.settle[l.id]}));
+    if(withNew) list.push({...newLoan(c), settled:false});
+    return list;
+  }
+  function lastMonth(loans){
+    let last = mKey(todayISO());
+    loans.forEach(l => { if(l.settled) return; const k = mKey(l.dueOf(l.totalTerms-1)); if(k > last) last = k; });
+    return last;
+  }
+  function compute(c, withNew, end){
+    const cur = mKey(todayISO()), loans = scenarioLoans(c, withNew), months = [];
+    for(let k = cur; k <= end; k = addM(k,1)) months.push(k);
+    while(months.length < 6) months.push(addM(months[months.length-1],1));
+    const rows = months.map(k => ({key:k, pay:{}, settled:{}, overdue:false, event:0}));
+    let settleTotal = 0;
+    loans.forEach(l => {
+      if(l.settled){ const v = payoff(l); rows[0].settled[l.id] = v; settleTotal += v; return; }
+      for(let t = l.paid; t < l.totalTerms; t++){
+        const mk = mKey(l.dueOf(t));
+        let row = rows.find(r => r.key === mk);
+        if(mk < cur){ row = rows[0]; row.overdue = true; }
+        if(row) row.pay[l.id] = (row.pay[l.id]||0) + l.termAmt(t);
+      }
+    });
+    if(withNew) rows[0].event = c.nl.amount - settleTotal - (c.nl.invest||0);
+    let bal = cashNow(c), runOut = null;
+    rows.forEach((r,i) => {
+      r.start = bal;
+      r.income = (i===0 && c.paidThisMonth) ? 0 : incomeAt(c, r.key);
+      r.expense = c.expense;
+      r.total = Object.values(r.pay).reduce((a,b)=>a+b,0);
+      r.net = r.income - r.expense - r.total + r.event;
+      bal += r.net; r.end = bal;
+      if(r.end < 0 && !runOut) runOut = r.key;
+    });
+    let debtLeft = 0;
+    loans.filter(l=>!l.settled).forEach(l => { for(let t = l.paid; t < l.totalTerms; t++) debtLeft += l.termAmt(t); });
+    const lastPay = [...rows].reverse().find(r => r.total > 0);
+    return {withNew, loans, rows, runOut, debtLeft, settleTotal, debtFree: lastPay ? lastPay.key : null,
+      activeCount: loans.filter(l=>!l.settled).length};
+  }
+
+  /* ---- renderers ---- */
+  const $ = id => document.getElementById(id);
+  function renderStats(M){
+    const r0 = M.rows[0], last = M.rows[M.rows.length-1];
+    const minRow = M.rows.reduce((a,b)=> b.end < a.end ? b : a);
+    const peak = M.rows.reduce((a,b)=> b.total > a.total ? b : a);
+    const freeRow = M.rows.find(r=>r.key===M.debtFree) || last;
+    const net0 = r0.net - r0.event;
+    const tiles = [
+      {lbl:'Tổng nợ vay còn phải trả', val:money(M.debtLeft), cls:'neg', sub:`${M.activeCount} khoản đang trả`},
+      {lbl:'Phải trả tháng này', val:money(r0.total), cls:'warn', sub:`cao nhất ${money(peak.total)} (${mLabel(peak.key)})`},
+      {lbl:'Dư / hụt tháng này', val:(net0>=0?'+':'') + money(net0), cls:net0>=0?'pos':'neg', sub:'thu nhập − chi tiêu − trả nợ'},
+      {lbl:'Hết tiền vào', val:M.runOut ? mLong(M.runOut) : 'Không bị âm', cls:M.runOut?'neg':'pos', sub:`thấp nhất ${money(minRow.end)} (${mLabel(minRow.key)})`},
+      {lbl:'Hết nợ', val:mLong(M.debtFree), cls:'', sub:`số dư lúc đó: ${money(freeRow.end)}`},
+    ];
+    $('cfStats').innerHTML = tiles.map(t=>`<div class="stat ${t.cls}"><div class="lbl">${t.lbl}</div><div class="val">${t.val}</div><div class="sub">${t.sub}</div></div>`).join('');
+    $('cfBalDesc').textContent = (M.withNew ? 'Có tính khoản vay mới. ' : '') + (M.runOut
+      ? `Với thu nhập và chi tiêu hiện tại, anh bắt đầu âm tiền vào ${mLong(M.runOut)}.`
+      : `Số dư không bị âm đến khi hết nợ. Cuối kỳ còn ${money(last.end)}.`);
+    $('cfBadge').innerHTML = M.withNew ? '<span class="cf-badge">CÓ KHOẢN VAY MỚI</span>' : '';
+  }
+
+  function renderTable(M){
+    const cols = M.loans;
+    const head = `<tr><th>Tháng</th>${M.withNew?'<th>Giải ngân / tất toán</th>':''}${cols.map(l=>`<th class="lc" style="--lc:${l.color}">${l.name}${l.settled?' (TT)':''}</th>`).join('')}
+      <th>Tổng trả</th><th>Thu nhập</th><th>Chi tiêu</th><th>Dư / hụt</th><th>Số dư cuối tháng</th></tr>`;
+    const cell = (r,l) => r.settled[l.id]
+      ? `<td class="lc has" style="--lc:${l.color}" title="Tất toán bằng khoản vay mới (ước tính)">TT ${money(r.settled[l.id])}</td>`
+      : `<td class="lc ${r.pay[l.id]?'has':''}" style="--lc:${l.color}">${r.pay[l.id]?money(r.pay[l.id]):'—'}</td>`;
+    const body = M.rows.map(r => `<tr class="${r.overdue?'overdue':''} ${r.key===M.runOut?'runout':''}">
+      <td>${mLong(r.key)}</td>
+      ${M.withNew ? `<td class="ev">${r.event ? (r.event>0?'+':'')+money(r.event) : '—'}</td>` : ''}
+      ${cols.map(l=>cell(r,l)).join('')}
+      <td class="tot">${money(r.total)}</td><td>${money(r.income)}</td><td>${money(r.expense)}</td>
+      <td class="${r.net>=0?'pos':'neg'}">${r.net>=0?'+':''}${money(r.net)}</td>
+      <td class="tot ${r.end>=0?'':'neg'}">${money(r.end)}</td></tr>`).join('');
+    const sum = id => M.rows.reduce((s,r)=>s+(r.pay[id]||0)+(r.settled[id]||0),0);
+    const foot = `<tr><td><b>Tổng</b></td>${M.withNew?'<td></td>':''}${cols.map(l=>`<td class="lc has" style="--lc:${l.color}"><b>${money(sum(l.id))}</b></td>`).join('')}
+      <td class="tot">${money(M.rows.reduce((s,r)=>s+r.total,0))}</td><td colspan="4"></td></tr>`;
+    $('cfTbl').innerHTML = head + body + foot;
+  }
+
+  function renderWhatIf(c, M0, M1){
+    $('cfSettleList').innerHTML = liveLoans().map(l => {
+      const apr = l.mr*1200;
+      return `<label class="cf-settle" style="--lc:${l.color}">
+        <input type="checkbox" ${c.nl.settle[l.id]?'checked':''} onchange="cfToggleSettle('${l.id}',this.checked)">
+        <span class="nm">${l.name}</span>
+        <span class="apr ${apr > c.nl.apr ? 'hi':''}">${apr ? '~'+apr.toFixed(1)+'%/năm' : '—'}</span>
+        <span class="po">${money(payoff(l))}</span></label>`;
+    }).join('') || '<div class="cf-note">Không có khoản vay nào đang trả.</div>';
+    const nl = newLoan(c), totalPay = c.nl.pay*nl.totalTerms, interest = totalPay - c.nl.amount;
+    const rest = c.nl.amount - M1.settleTotal - (c.nl.invest||0);
+    $('cfSettleNote').innerHTML =
+      `Đỏ = lãi đắt hơn khoản mới (${c.nl.apr}%/năm) → nên ưu tiên tất toán. Tất toán: <b>${money(M1.settleTotal)}</b>, ` +
+      (c.nl.invest ? `dùng việc khác <b>${money(c.nl.invest)}</b>, ` : '') +
+      `còn cầm về <b style="color:${rest<0?'var(--red)':'var(--text)'}">${money(rest)}</b>.<br>` +
+      `Khoản mới: tổng trả ${money(totalPay)}, tiền lãi ${money(interest)} (${(interest/Math.max(1,c.nl.amount)*100).toFixed(0)}% gốc).`;
+    const outflow = M => M.settleTotal + M.rows.reduce((s,r)=>s+r.total,0);
+    const peak = M => Math.max(...M.rows.map(r=>r.total));
+    const avg12 = M => M.rows.slice(0,12).reduce((s,r)=>s+r.total,0) / Math.min(12, M.rows.length);
+    const last = M => M.rows[M.rows.length-1];
+    const at = (M, k) => (M.rows.find(r=>r.key===k) || last(M)).end;
+    const lowest = M => Math.min(...M.rows.map(r=>r.end));
+    const lines = [
+      ['Trả nợ tháng cao nhất', peak(M0), peak(M1), 'low'],
+      ['Trả nợ TB 12 tháng tới', avg12(M0), avg12(M1), 'low'],
+      ['Tổng tiền trả nợ từ nay', outflow(M0), outflow(M1), 'low'],
+      ['Số dư thấp nhất', lowest(M0), lowest(M1), 'high'],
+      [`Số dư ${mLabel(M0.debtFree || last(M0).key)} (hết nợ cũ)`, at(M0, M0.debtFree), at(M1, M0.debtFree), 'high'],
+      [`Số dư ${mLabel(last(M0).key)}`, last(M0).end, last(M1).end, 'high'],
+    ];
+    const cls = (a, b, dir) => a === b ? '' : ((dir==='low' ? b < a : b > a) ? 'better' : 'worse');
+    $('cfCmp').innerHTML = `<tr><th></th><th>Không vay</th><th style="color:var(--c-new)">Có vay mới</th></tr>` +
+      lines.map(([k,a,b,dir]) => `<tr><td>${k}</td><td>${money(a)}</td><td class="${cls(a,b,dir)}">${money(b)}</td></tr>`).join('') +
+      `<tr><td>Hết tiền vào</td><td class="${M0.runOut?'worse':''}">${M0.runOut?mLabel(M0.runOut):'Không'}</td><td class="${M1.runOut?'worse':'better'}">${M1.runOut?mLabel(M1.runOut):'Không'}</td></tr>` +
+      `<tr><td>Hết nợ</td><td>${M0.debtFree?mLabel(M0.debtFree):'—'}</td><td>${M1.debtFree?mLabel(M1.debtFree):'—'}</td></tr>`;
+  }
+
+  /* ---- charts (plain SVG) ---- */
+  function niceTicks(min, max, count=4){
+    const span = max - min || 1, raw = span / count, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1,2,2.5,5,10].map(m=>m*mag).find(s => s >= raw);
+    const ticks = []; for(let v = Math.floor(min/step)*step; v <= max + step*0.001; v += step) ticks.push(v);
+    if(ticks[ticks.length-1] < max) ticks.push(ticks[ticks.length-1]+step);
+    return ticks;
+  }
+  const roundTop = (x,y,w,h,r) => { r = Math.min(r,h,w/2);
+    return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`; };
+  let tipEl = null;
+  function showTip(e, html){
+    if(!tipEl){ tipEl = document.createElement('div'); tipEl.className = 'cf-tip'; document.body.appendChild(tipEl); }
+    tipEl.innerHTML = html; tipEl.style.display = 'block';
+    const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+    let x = e.clientX + 14, y = e.clientY + 14;
+    if(x + w > innerWidth - 8) x = Math.max(8, e.clientX - w - 14);
+    if(y + h > innerHeight - 8) y = Math.max(8, e.clientY - h - 14);
+    tipEl.style.left = x+'px'; tipEl.style.top = y+'px';
+  }
+  const hideTip = () => { if(tipEl) tipEl.style.display = 'none'; };
+  const tr = (k,v,cls='') => `<div class="r ${cls}"><span>${k}</span><b class="${cls.includes('neg')?'neg':cls.includes('pos')?'pos':''}">${v}</b></div>`;
+  function frame(el, H, n){
+    const W = el.clientWidth, m = {l:48, r:8, t:12, b:26};
+    return {W, H, m, pw:W-m.l-m.r, ph:H-m.t-m.b, bw:(W-m.l-m.r)/n};
+  }
+  function axes(F, ticks, y, keys){
+    let s = '';
+    ticks.forEach(v => { s += `<line x1="${F.m.l}" x2="${F.W-F.m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'rgba(124,164,255,0.45)':'rgba(124,164,255,0.09)'}"/>
+      <text x="${F.m.l-6}" y="${y(v)+3}" text-anchor="end">${short(v)}</text>`; });
+    const every = Math.ceil(keys.length / Math.max(1, Math.floor(F.pw/50)));
+    keys.forEach((k,i) => { if(i % every === 0) s += `<text x="${F.m.l + F.bw*(i+.5)}" y="${F.H-8}" text-anchor="middle">${mLabel(k)}</text>`; });
+    return s;
+  }
+  function bindHover(el, F, onMove){
+    el.querySelectorAll('.hit').forEach(h => {
+      const move = e => { const p = e.touches ? e.touches[0] : e; onMove(+h.dataset.i, p); };
+      h.addEventListener('mousemove', move); h.addEventListener('touchstart', move, {passive:true});
+      h.addEventListener('mouseleave', () => onMove(-1));
+    });
+  }
+  const hits = (F, n) => Array.from({length:n}, (_,i) => `<rect class="hit" data-i="${i}" x="${F.m.l+F.bw*i}" y="${F.m.t}" width="${F.bw}" height="${F.ph}" fill="transparent"/>`).join('');
+
+  function renderPayChart(M){
+    const el = $('cfPayChart'), rows = M.rows, F = frame(el, 260, rows.length);
+    const avail = rows.map(r => r.income - r.expense);
+    const ticks = niceTicks(Math.min(0, ...avail), Math.max(...rows.map(r=>r.total), ...avail, 1));
+    const y0 = ticks[0], y1 = ticks[ticks.length-1], y = v => F.m.t + F.ph * (1 - (v - y0)/(y1 - y0));
+    let s = axes(F, ticks, y, rows.map(r=>r.key));
+    const bw = Math.min(26, F.bw*0.64);
+    rows.forEach((r,i) => {
+      const x = F.m.l + F.bw*(i+.5) - bw/2; let acc = 0;
+      const segs = M.loans.filter(l => r.pay[l.id]);
+      segs.forEach((l,j) => {
+        const v = r.pay[l.id], top = y(acc+v), h = Math.max(0, y(acc) - top - (j>0?2:0));
+        s += j === segs.length-1 ? `<path d="${roundTop(x,top,bw,h,4)}" fill="${l.color}"/>` : `<rect x="${x}" y="${top}" width="${bw}" height="${h}" fill="${l.color}"/>`;
+        acc += v;
+      });
+    });
+    let d = ''; avail.forEach((v,i) => { const x0 = F.m.l + F.bw*i; d += `${i?'L':'M'}${x0},${y(v)}L${x0+F.bw},${y(v)}`; });
+    s += `<path d="${d}" fill="none" stroke="#e6edf7" stroke-width="2" stroke-dasharray="5 4"/>`;
+    s += `<line class="hl" y1="${F.m.t}" y2="${F.m.t+F.ph}" stroke="rgba(230,237,247,.25)" visibility="hidden"/>` + hits(F, rows.length);
+    el.innerHTML = `<svg viewBox="0 0 ${F.W} ${F.H}" height="${F.H}">${s}</svg>`;
+    const hl = el.querySelector('.hl');
+    bindHover(el, F, (i, e) => {
+      if(i < 0){ hideTip(); hl.setAttribute('visibility','hidden'); return; }
+      const r = rows[i], cx = F.m.l + F.bw*(i+.5), net = r.income - r.expense - r.total;
+      hl.setAttribute('x1',cx); hl.setAttribute('x2',cx); hl.setAttribute('visibility','visible');
+      showTip(e, `<div class="t">${mLong(r.key)}</div>` +
+        M.loans.filter(l=>r.pay[l.id]).map(l=>`<div class="r"><span><i class="cf-sw" style="background:${l.color};margin-right:6px"></i>${l.name}</span><b>${money(r.pay[l.id])}</b></div>`).join('') +
+        tr('Tổng trả nợ', money(r.total), 'tot') + tr('Thu nhập − chi tiêu', money(r.income-r.expense)) +
+        tr(net>=0?'Dư':'Hụt', (net>=0?'+':'')+money(net), net>=0?'pos':'neg'));
+    });
+    const groups = []; M.loans.filter(l=>!l.settled).forEach(l => { if(!groups.find(g=>g.group===l.group)) groups.push(l); });
+    $('cfPayLegend').innerHTML = groups.map(g=>`<span><i class="cf-sw" style="background:${g.color}"></i>${g.group}</span>`).join('') +
+      `<span><i class="cf-swl"></i>Thu nhập − chi tiêu</span>`;
+  }
+
+  function renderBalChart(M, base){
+    const el = $('cfBalChart'), rows = M.rows, F = frame(el, 240, rows.length);
+    const vals = rows.map(r=>r.end), bvals = base ? base.rows.map(r=>r.end) : [];
+    const ticks = niceTicks(Math.min(0,...vals,...bvals), Math.max(0,...vals,...bvals,1));
+    const y0 = ticks[0], y1 = ticks[ticks.length-1], y = v => F.m.t + F.ph * (1 - (v - y0)/(y1 - y0));
+    const xs = rows.map((r,i) => F.m.l + F.bw*(i+.5));
+    let s = axes(F, ticks, y, rows.map(r=>r.key));
+    const line = xs.map((x,i)=>`${i?'L':'M'}${x},${y(vals[i])}`).join('');
+    const area = line + `L${xs[xs.length-1]},${y(0)}L${xs[0]},${y(0)}Z`, zy = y(0);
+    s += `<defs><clipPath id="cfAbove"><rect x="0" y="0" width="${F.W}" height="${zy}"/></clipPath>
+      <clipPath id="cfBelow"><rect x="0" y="${zy}" width="${F.W}" height="${F.H}"/></clipPath></defs>
+      <path d="${area}" fill="#00f0a8" opacity=".12" clip-path="url(#cfAbove)"/>
+      <path d="${area}" fill="#ff4d6d" opacity=".16" clip-path="url(#cfBelow)"/>`;
+    if(base) s += `<path d="${xs.map((x,i)=>`${i?'L':'M'}${x},${y(bvals[i])}`).join('')}" fill="none" stroke="#8091a8" stroke-width="2" stroke-dasharray="5 4"/>`;
+    s += `<path d="${line}" fill="none" stroke="#00f0a8" stroke-width="2" stroke-linejoin="round" clip-path="url(#cfAbove)"/>
+      <path d="${line}" fill="none" stroke="#ff4d6d" stroke-width="2" stroke-linejoin="round" clip-path="url(#cfBelow)"/>`;
+    if(M.runOut){
+      const i = rows.findIndex(r=>r.key===M.runOut), x = xs[i], right = i > rows.length*0.7;
+      s += `<line x1="${x}" x2="${x}" y1="${F.m.t}" y2="${F.m.t+F.ph}" stroke="#ff4d6d" stroke-dasharray="3 3" opacity=".7"/>
+        <circle cx="${x}" cy="${y(vals[i])}" r="5" fill="#ff4d6d" stroke="#0f151f" stroke-width="2"/>
+        <text x="${x + (right?-6:6)}" y="${F.m.t+10}" text-anchor="${right?'end':'start'}" style="fill:#e6edf7;font-size:11px">Hết tiền: ${mLabel(M.runOut)}</text>`;
+    }
+    s += `<g class="hg" visibility="hidden"><line y1="${F.m.t}" y2="${F.m.t+F.ph}" stroke="rgba(230,237,247,.25)"/><circle r="5" stroke="#0f151f" stroke-width="2"/></g>` + hits(F, rows.length);
+    el.innerHTML = `<svg viewBox="0 0 ${F.W} ${F.H}" height="${F.H}">${s}</svg>`;
+    $('cfBaseLeg').style.display = base ? '' : 'none';
+    const g = el.querySelector('.hg'), gl = g.querySelector('line'), gc = g.querySelector('circle');
+    bindHover(el, F, (i, e) => {
+      if(i < 0){ hideTip(); g.setAttribute('visibility','hidden'); return; }
+      const r = rows[i];
+      gl.setAttribute('x1',xs[i]); gl.setAttribute('x2',xs[i]);
+      gc.setAttribute('cx',xs[i]); gc.setAttribute('cy',y(r.end)); gc.setAttribute('fill', r.end>=0?'#00f0a8':'#ff4d6d');
+      g.setAttribute('visibility','visible');
+      showTip(e, `<div class="t">${mLong(r.key)}</div>` + tr('Đầu tháng', money(r.start)) +
+        (r.event ? tr('± Giải ngân / tất toán', (r.event>0?'+':'')+money(r.event)) : '') + tr('+ Thu nhập', money(r.income)) +
+        tr('− Chi tiêu', money(r.expense)) + tr('− Trả nợ', money(r.total)) + tr('Cuối tháng', money(r.end), 'tot ' + (r.end>=0?'pos':'neg')) +
+        (base ? tr('Nếu không vay thêm', money(base.rows[i].end)) : ''));
+    });
+  }
+
+  /* ---- inputs ---- */
+  let bound = false;
+  function bindMoney(el, get, set, after){
+    el.addEventListener('input', () => {
+      const v = parseNum(el.value); set(v);
+      const pos = el.value.length - el.selectionStart;
+      el.value = v ? v.toLocaleString('vi-VN') : '';
+      try { el.setSelectionRange(el.value.length - pos, el.value.length - pos); } catch(e){}
+      if(after) after(); cfSave(); renderCashflow();
+    });
+  }
+  function recalcPay(c){ c.nl.pay = Math.round(annuity(c.nl.amount, Math.max(1,c.nl.months), c.nl.apr)); }
+  function bindInputs(){
+    if(bound) return; bound = true;
+    const c = () => cfState();
+    bindMoney($('cfIncome'), null, v => c().income = v);
+    bindMoney($('cfCash'), null, v => c().cash = v);
+    bindMoney($('cfExpense'), null, v => c().expense = v);
+    bindMoney($('cfNlAmount'), null, v => c().nl.amount = v, () => recalcPay(c()));
+    bindMoney($('cfNlPay'), null, v => c().nl.pay = v);
+    bindMoney($('cfNlInvest'), null, v => c().nl.invest = v);
+    $('cfNlMonths').addEventListener('input', e => { c().nl.months = Math.min(120, parseNum(e.target.value)); recalcPay(c()); cfSave(); renderCashflow(); });
+    $('cfNlApr').addEventListener('input', e => { c().nl.apr = parseDec(e.target.value); recalcPay(c()); cfSave(); renderCashflow(); });
+    $('cfNlFirst').addEventListener('change', e => { c().nl.firstDue = e.target.value || nextMonthDate(); cfSave(); renderCashflow(); });
+    $('cfNlOn').addEventListener('change', e => { c().nl.on = e.target.checked; cfSave(); renderCashflow(); });
+    $('cfPaidThisMonth').addEventListener('change', e => { c().paidThisMonth = e.target.checked; cfSave(); renderCashflow(); });
+    let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(renderCashflow, 150); });
+  }
+  // write state into inputs, except the one being typed in
+  function fillInputs(c){
+    const set = (id, v) => { const el = $(id); if(el && el !== document.activeElement) el.value = v; };
+    const m = v => v ? Number(v).toLocaleString('vi-VN') : '';
+    set('cfIncome', m(c.income)); set('cfCash', m(cashNow(c))); set('cfExpense', m(c.expense));
+    set('cfNlAmount', m(c.nl.amount)); set('cfNlPay', m(c.nl.pay)); set('cfNlInvest', m(c.nl.invest));
+    set('cfNlMonths', c.nl.months); set('cfNlApr', c.nl.apr); set('cfNlFirst', c.nl.firstDue);
+    $('cfNlOn').checked = !!c.nl.on; $('cfPaidThisMonth').checked = !!c.paidThisMonth;
+    $('cfCashHint').innerHTML = c.cash == null
+      ? `Đang lấy tổng các ví (${money(walletTotal())})`
+      : `Tổng các ví: ${money(walletTotal())} · <a onclick="cfUseWallets()">dùng số này</a>`;
+  }
+  function renderSteps(c){
+    const list = $('cfStepList');
+    if(list.contains(document.activeElement)) return;
+    list.innerHTML = c.incomeSteps.map((s,i) => `<div class="cf-step">
+      <span>Từ</span><input class="cf-in" type="month" value="${s.from||''}" data-i="${i}" data-f="from">
+      <span>thu nhập</span><input class="cf-in" type="text" inputmode="numeric" value="${s.amount?s.amount.toLocaleString('vi-VN'):''}" data-i="${i}" data-f="amount">
+      <span>/ tháng</span><button class="cf-del" onclick="cfDelStep(${i})" title="Xoá mốc">✕</button></div>`).join('')
+      || '<div class="cf-note" style="margin:0">Chưa có mốc nào: thu nhập giữ nguyên mỗi tháng.</div>';
+    list.querySelectorAll('input[data-f=from]').forEach(el => el.addEventListener('change', () => {
+      cfState().incomeSteps[+el.dataset.i].from = el.value; cfSave(); renderCashflow(); }));
+    list.querySelectorAll('input[data-f=amount]').forEach(el => bindMoney(el, null, v => cfState().incomeSteps[+el.dataset.i].amount = v));
+  }
+
+  window.cfAddStep = () => { const c = cfState();
+    const last = c.incomeSteps.map(s=>s.from).filter(Boolean).sort().pop() || mKey(todayISO());
+    c.incomeSteps.push({from:addM(last, 1), amount:c.income}); cfSave(); renderCashflow(); };
+  window.cfDelStep = i => { cfState().incomeSteps.splice(i,1); cfSave(); renderCashflow(); };
+  window.cfToggleSettle = (id, on) => { cfState().nl.settle[id] = on; cfSave(); renderCashflow(); };
+  window.cfUseWallets = () => { cfState().cash = null; cfSave(); renderCashflow(); };
+
+  window.renderCashflow = function(){
+    const page = $('tabCashflow');
+    if(!state || !page || page.style.display === 'none') return; // charts need a visible width
+    bindInputs();
+    const c = cfState();
+    fillInputs(c); renderSteps(c);
+    const endBase = lastMonth(scenarioLoans(c, false)), endNew = lastMonth(scenarioLoans(c, true));
+    const end = c.nl.on && endNew > endBase ? endNew : endBase;
+    const endAll = endNew > endBase ? endNew : endBase;
+    const M0 = compute(c, false, end), M1 = compute(c, true, endAll);
+    const M = c.nl.on ? M1 : M0;
+    const base = c.nl.on ? compute(c, false, endAll) : null;
+    renderWhatIf(c, base || compute(c, false, endAll), M1);
+    renderStats(M); renderTable(M); renderBalChart(M, base); renderPayChart(M);
+  };
+})();
+
 function render(){
   renderClock();
   renderStats();
@@ -1090,6 +1631,7 @@ function render(){
   renderBiz('yt');
   renderBiz('yu');
   renderBiz('ds');
+  renderCashflow();
 }
 
 function switchTab(tab){
@@ -1097,6 +1639,7 @@ function switchTab(tab){
   document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).style.display = 'block';
   document.querySelectorAll('.navtab').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
   document.querySelector('.fab').style.display = tab==='dashboard' ? '' : 'none';
+  if(tab==='cashflow') renderCashflow();
 }
 
 function renderClock(){
