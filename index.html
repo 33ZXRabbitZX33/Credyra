@@ -947,6 +947,7 @@ button{font-family:var(--font-body);cursor:pointer}
       <select id="expCycle">
         <option value="1">Hàng tháng</option>
         <option value="3">3 tháng / lần</option>
+        <option value="6">6 tháng / lần</option>
         <option value="12">Hàng năm</option>
       </select>
     </div>
@@ -2030,6 +2031,7 @@ function renderLoanCost(){
 function cycleLabel(months){
   if(months===1) return 'Hàng tháng';
   if(months===3) return '3 tháng/lần';
+  if(months===6) return '6 tháng/lần';
   if(months===12) return 'Hàng năm';
   return `${months} tháng/lần`;
 }
