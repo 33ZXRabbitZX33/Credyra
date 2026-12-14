@@ -1000,6 +1000,7 @@ function seed(){
       {id:'a14', type:'loan', name:'VPB SMBC Finance (89tr, 03/09)', totalTerms:36, paidTerms:0, rate:4027000, due:'2026-10-04'},
       {id:'a15', type:'loan', name:'Momo (40tr, 02/07)', totalTerms:12, paidTerms:2, rate:4567000, due:'2026-10-06'},
       {id:'a17', type:'loan', name:'Tín Vay (70tr, 15/11)', totalTerms:18, paidTerms:0, rate:5099000, due:'2026-12-25'},
+      {id:'a19', type:'loan', name:'Mcredit (43.2tr, 10/12)', totalTerms:24, paidTerms:0, rate:2834000, due:'2027-01-11'},
     ],
     transactions: [
       {id:'t1', accountId:'a2', type:'expense', amount:850000, note:'Mua sắm online', date:addDays(-1)},
@@ -1118,6 +1119,16 @@ function applyMigrations(){
       .filter(a => a.type === 'credit' && (a.id === 'a5' || a.id === 'a18' || /pay\s*later/i.test(a.name || '')))
       .forEach(a => { a.paylater = true; });
     state.migrations.push('split-paylater');
+    changed = true;
+  }
+  if(!state.migrations.includes('add-mcredit')){
+    // Mcredit (MB Shinsei) HĐ 1000726120917704: 43.2tr (40tr tiền mặt + 3.2tr
+    // bảo hiểm sức khỏe), 48%/năm, 24 kỳ, đăng ký 10/12/2026, kỳ đầu 11/01/2027.
+    if(!state.accounts.some(a=>a.id==='a19')){
+      state.accounts.push({id:'a19', type:'loan', name:'Mcredit (43.2tr, 10/12)', totalTerms:24, paidTerms:0,
+        rate:2834000, due:'2027-01-11'});
+    }
+    state.migrations.push('add-mcredit');
     changed = true;
   }
   if(changed) save();
